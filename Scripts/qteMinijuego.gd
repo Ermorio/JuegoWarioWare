@@ -22,7 +22,7 @@ func _ready() -> void:
 	accionActual = acciones.pick_random()
 	label.text = letras[accionActual]
 	
-	timer.wait_time = 2/velocidad
+	timer.wait_time = 4/velocidad
 	timer.one_shot = true
 	timer.timeout.connect(_on_timer_timeout)
 	timer.start()
@@ -54,5 +54,6 @@ func _end(success: bool) -> void:
 	if isDone:
 		return
 	isDone = true
+	print(velocidad)
 	timer.stop()
 	terminado.emit(success)
