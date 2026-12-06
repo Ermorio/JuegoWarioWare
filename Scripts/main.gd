@@ -1,10 +1,16 @@
 extends Control
 
-var qteEscena: PackedScene = preload("res://Escenas/control.tscn")
+var minijuegos: Array[PackedScene] = [
+	preload("res://Escenas/control.tscn"),
+	preload("res://Escenas/jeringuilla.tscn")
+	]
+	
 
 const VIDAS_INICIALES: int = 4
 const PULSO_INICIAL: int = 60
 const PULSO_POR_VICTORIA: int = 20
+
+var ultimaEscena: PackedScene = null
 
 var vidas: int
 var pulso: int
@@ -30,7 +36,11 @@ func actualizarHUD() -> void:
 
 func empezar_siguiente_minijuego() -> void:
 	print("Pulso: ", pulso, " | Velocidad: ", obtener_velocidad())
-	juegoActual = qteEscena.instantiate()
+	var escena: PackedScene = minijuegos.pick_random()
+	while escena == ultimaEscena and minijuegos.size() > 1:
+		escena = minijuegos.pick_random()
+	ultimaEscena = escena
+	juegoActual = escena.instantiate()
 	juegoActual.velocidad = obtener_velocidad()
 	juegoActual.terminado.connect(_minijuego_finalizado)
 	contenedor.add_child(juegoActual)
