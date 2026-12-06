@@ -4,4 +4,4 @@ extends Control
 
 signal terminado(success: bool)
 
-var velocidad: float = 1.0
+var velocidad: float = 0.2

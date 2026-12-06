@@ -10,7 +10,10 @@ var letras: Dictionary = {
 	"teclaD": "D"
 }
 
-var accionActual: String = ""
+const TIEMPO_POR_TECLA: float = 0.2
+
+var secuencia: Array[String] = []
+var indice: int = 0
 var isDone: bool = false
 
 @onready var label: Label = $Label
@@ -19,16 +22,29 @@ var isDone: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	accionActual = acciones.pick_random()
-	label.text = letras[accionActual]
+	for i in calcular_cantidad():
+		secuencia.append(acciones.pick_random())
 	
-	timer.wait_time = 2/velocidad
+	timer.wait_time = (TIEMPO_POR_TECLA * secuencia.size()) + (4/velocidad)
 	timer.one_shot = true
 	timer.timeout.connect(_on_timer_timeout)
 	timer.start()
 	
 	progress_bar.max_value = timer.wait_time
+	
+	actualizar_texto()
 
+func calcular_cantidad() -> int:
+	return clampi(1 + int((velocidad - 1) * 2), 1, 5)
+	
+func actualizar_texto() -> void:
+	var texto := ""
+	for i in secuencia.size():
+		if i < indice:
+			texto += "_ "
+		else:
+			texto += letras[secuencia[i]] + " "
+	label.text = texto
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -38,8 +54,12 @@ func _unhandled_input(event: InputEvent) -> void: #La parte de pulsar la tecla
 	if isDone: #Si ya a acabado no hace nada y sale del bucle
 		return
 		
-	if event.is_action_pressed(accionActual): #Si pulsa la tecla buena sale del bucle
-		_end(true)
+	if event.is_action_pressed(secuencia[indice]): #Si pulsa la tecla buena sale del bucle
+		indice += 1
+		if indice >= secuencia.size():
+			_end(true)
+		else:
+			actualizar_texto()
 		return
 	
 	for accion in acciones: #Si pulsa cualquier otra tecla (por que si hubiese pulsado la buena ya habria salido)
@@ -54,5 +74,6 @@ func _end(success: bool) -> void:
 	if isDone:
 		return
 	isDone = true
+	print(velocidad)
 	timer.stop()
 	terminado.emit(success)
