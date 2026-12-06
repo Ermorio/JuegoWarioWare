@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bnfno6nfses2p"]
+
+[ext_resource type="Script" uid="uid://bvbfnm5f2rpgr" path="res://Scripts/main.gd" id="1_6lbni"]
+
+[node name="Main" type="Control" unique_id=2062258331]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6lbni")
+
+[node name="Contenedor" type="Control" parent="." unique_id=491281779]
+anchors_preset = 0
