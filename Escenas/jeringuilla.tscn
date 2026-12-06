@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bimsniykotj8f"]
+
+[ext_resource type="Script" uid="uid://fn1iiuh27v4m" path="res://Scripts/jeringuilla.gd" id="1_jilib"]
+
+[node name="Jeringuilla" type="Control" unique_id=837894245]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_jilib")
+
+[node name="Label" type="Label" parent="." unique_id=324620724]
+layout_mode = 0
+offset_left = 555.0
+offset_top = 240.0
+offset_right = 595.0
+offset_bottom = 263.0
+text = "D"
+
+[node name="BarraTiempo" type="ProgressBar" parent="." unique_id=1063476087]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 598.0
+offset_right = 999.0
+offset_bottom = 625.0
+
+[node name="BarraProgreso" type="ProgressBar" parent="." unique_id=1496409937]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 556.0
+offset_right = 928.0
+offset_bottom = 583.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1294443394]
