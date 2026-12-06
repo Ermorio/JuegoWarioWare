@@ -3,7 +3,7 @@ extends Control
 var qteEscena: PackedScene = preload("res://Escenas/control.tscn")
 
 const VIDAS_INICIALES: int = 4
-const PULSO_INICIAL: int = 60
+const PULSO_INICIAL: int = 20
 const PULSO_POR_VICTORIA: int = 5
 
 var vidas: int
@@ -24,17 +24,17 @@ func _ready() -> void:
 func empezar_siguiente_minijuego() -> void:
 	juegoActual = qteEscena.instantiate()
 	juegoActual.velocidad = velocidad
-	juegoActual.terminado.connect(_on_minigame_finished)
+	juegoActual.terminado.connect(_minijuego_finalizado)
 	contenedor.add_child(juegoActual)
 	
-func _on_minigame_finished(success: bool) -> void:
+func _minijuego_finalizado(success: bool) -> void:
 	
 	if success:
 		pulso += PULSO_POR_VICTORIA
 	else:
 		vidas -= 1
 	
-	print("Resultado: ", success, pulso, vidas)
+	print("Resultado: ", success, " ", pulso, " ", vidas)
 	
 	juegoActual.queue_free()
 	juegoActual = null
