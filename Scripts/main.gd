@@ -4,7 +4,7 @@ var qteEscena: PackedScene = preload("res://Escenas/control.tscn")
 
 const VIDAS_INICIALES: int = 4
 const PULSO_INICIAL: int = 60
-const PULSO_POR_VICTORIA: int = 5
+const PULSO_POR_VICTORIA: int = 20
 
 var vidas: int
 var pulso: int
@@ -23,7 +23,7 @@ func _ready() -> void:
 	empezar_siguiente_minijuego()
 	
 func obtener_velocidad() -> float:
-	return clampf(float(pulso) / PULSO_INICIAL / 2, 0.5, 4.0)
+	return clampf(float(pulso) / PULSO_INICIAL / 2, 0.5, 5.0)
 	
 func actualizarHUD() -> void:
 	etiqueta_hud.text = "Vidas: %d\nPulso: %d" % [vidas, pulso]
@@ -59,9 +59,3 @@ func _minijuego_finalizado(success: bool) -> void:
 
 func game_over() -> void:
 	print("GAME OVER. Pulso final: ", pulso)
-
-#await get_tree().create_timer(0.5).timeout
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
