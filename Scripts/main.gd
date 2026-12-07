@@ -2,13 +2,14 @@ extends Control
 
 var minijuegos: Array[PackedScene] = [
 	preload("res://Escenas/control.tscn"),
-	preload("res://Escenas/jeringuilla.tscn")
+	preload("res://Escenas/jeringuilla.tscn"),
+	preload("uid://dc4ivfmt1iai7")
 	]
 	
 
 const VIDAS_INICIALES: int = 4
 const PULSO_INICIAL: int = 60
-const PULSO_POR_VICTORIA: int = 20
+const PULSO_POR_VICTORIA: int = 40
 
 var ultimaEscena: PackedScene = null
 
@@ -29,7 +30,7 @@ func _ready() -> void:
 	empezar_siguiente_minijuego()
 	
 func obtener_velocidad() -> float:
-	return clampf(float(pulso) / PULSO_INICIAL / 2, 0.5, 5.0)
+	return clampf(float(pulso) / PULSO_INICIAL / 4, 0.5, 5.0)
 	
 func actualizarHUD() -> void:
 	etiqueta_hud.text = "Vidas: %d\nPulso: %d" % [vidas, pulso]

@@ -1,7 +1,7 @@
 extends Minijuego
 
 const PULSACIONES_BASE: int = 6
-const TIEMPO_BASE: float = 2.5
+const TIEMPO_BASE: float = 4
 const MAX_PULSACIONES: int = 20
 
 var acciones: Array = ["teclaA","teclaD"]
@@ -30,7 +30,7 @@ func _ready() -> void:
 	accion = acciones.pick_random()
 	necesarias = calcular_pulsaciones()
 	
-	timer.wait_time = (0.14 * necesarias) + (4/velocidad)
+	timer.wait_time = (0.14 * necesarias) + (TIEMPO_BASE/velocidad)
 	timer.one_shot = true
 	timer.timeout.connect(_on_timer_timeout)
 	timer.start()

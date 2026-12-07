@@ -11,6 +11,7 @@ var letras: Dictionary = {
 }
 
 const TIEMPO_POR_TECLA: float = 0.2
+const TIEMPO_BASE: float = 3.5
 
 var secuencia: Array[String] = []
 var indice: int = 0
@@ -25,7 +26,7 @@ func _ready() -> void:
 	for i in calcular_cantidad():
 		secuencia.append(acciones.pick_random())
 	
-	timer.wait_time = (TIEMPO_POR_TECLA * secuencia.size()) + (4/velocidad)
+	timer.wait_time = (TIEMPO_POR_TECLA * secuencia.size()) + (TIEMPO_BASE/velocidad)
 	timer.one_shot = true
 	timer.timeout.connect(_on_timer_timeout)
 	timer.start()
