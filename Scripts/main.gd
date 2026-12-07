@@ -14,7 +14,7 @@ const NUM_ESTADOS: int = 6
 
 const VIDAS_INICIALES: int = 4
 const PULSO_INICIAL: int = 60
-const PULSO_POR_VICTORIA: int = 20
+const PULSO_POR_VICTORIA: int = 100
 
 var ultimaEscena: PackedScene = null
 

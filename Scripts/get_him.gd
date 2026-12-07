@@ -1,6 +1,6 @@
 extends Minijuego
 
-const VEL_JERINGA: float = 400 # px/s
+const VEL_POMPIS: float = 400 # px/s
 const TIEMPO_BASE: float = 3
 const TOLERANCIA_A_FALLO: float = 100
 const MARGEN: float = 0.15
@@ -47,9 +47,9 @@ func _process(delta) -> void:
 	if isDone:
 		return
 
-	var direccion: int = Input.get_axis("teclaA","teclaD")
-	jeringuilla.position.x += direccion * VEL_JERINGA * delta * 2
-	jeringuilla.position.x = clampf(jeringuilla.position.x, 0, size.x)
+	var direccion: int = Input.get_axis("teclaD","teclaA")
+	pompis.position.x += direccion * VEL_POMPIS * delta * 2
+	pompis.position.x = clampf(pompis.position.x, 0, size.x)
 	
 	var progreso: float = 1 - timer.time_left / timer.wait_time
 	

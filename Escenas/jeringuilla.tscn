@@ -1,20 +1,52 @@
 [gd_scene format=3 uid="uid://bimsniykotj8f"]
 
 [ext_resource type="Script" uid="uid://fn1iiuh27v4m" path="res://Scripts/jeringuilla.gd" id="1_jilib"]
+[ext_resource type="Texture2D" uid="uid://clk33qar4x5tq" path="res://Source/Doctor juego pollaa/jeringuilla2.png" id="2_wwmry"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhhcb"]
+atlas = ExtResource("2_wwmry")
+region = Rect2(0, 0, 4672, 4080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eywpy"]
+atlas = ExtResource("2_wwmry")
+region = Rect2(4672, 0, 4672, 4080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ox172"]
+atlas = ExtResource("2_wwmry")
+region = Rect2(9344, 0, 4672, 4080)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_umt7f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhhcb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eywpy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ox172")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
 
 [node name="Jeringuilla" type="Control" unique_id=837894245]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_jilib")
 
 [node name="Label" type="Label" parent="." unique_id=324620724]
 layout_mode = 0
-offset_left = 555.0
-offset_top = 240.0
-offset_right = 595.0
-offset_bottom = 263.0
+offset_left = 222.0
+offset_top = 111.0
+offset_right = 262.0
+offset_bottom = 134.0
 text = "D"
 
 [node name="BarraTiempo" type="ProgressBar" parent="." unique_id=1063476087]
@@ -32,3 +64,11 @@ offset_right = 928.0
 offset_bottom = 583.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1294443394]
+
+[node name="Pinchazo" type="AnimatedSprite2D" parent="." unique_id=1958811757]
+texture_filter = 1
+position = Vector2(968.99994, 291)
+scale = Vector2(0.078063816, 0.07806378)
+sprite_frames = SubResource("SpriteFrames_umt7f")
+frame = 1
+frame_progress = 0.82121176
