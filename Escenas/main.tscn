@@ -1,6 +1,32 @@
 [gd_scene format=3 uid="uid://bnfno6nfses2p"]
 
 [ext_resource type="Script" uid="uid://bvbfnm5f2rpgr" path="res://Scripts/main.gd" id="1_6lbni"]
+[ext_resource type="Texture2D" uid="uid://dpv0p040vah8l" path="res://Source/Doctor juego pollaa/Estados.png" id="2_0kh0y"]
+[ext_resource type="Texture2D" uid="uid://co205fdejo87c" path="res://Source/Doctor juego pollaa/INZANE.png" id="3_7xwpo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lbni"]
+atlas = ExtResource("2_0kh0y")
+region = Rect2(128.76337, 134.27171, 325.57632, 164.53792)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vt1rs"]
+atlas = ExtResource("2_0kh0y")
+region = Rect2(343.74026, 6.5734406, 240.58841, 113.42583)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kh0y"]
+atlas = ExtResource("2_0kh0y")
+region = Rect2(0, 0, 256, 138.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xwpo"]
+atlas = ExtResource("2_0kh0y")
+region = Rect2(10, 309.5, 227, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ia52"]
+atlas = ExtResource("2_0kh0y")
+region = Rect2(315, 303.5, 243, 127)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crgrh"]
+atlas = ExtResource("3_7xwpo")
+region = Rect2(0, 20.52768, 253.03021, 114.02377)
 
 [node name="Main" type="Control" unique_id=2062258331]
 layout_mode = 3
@@ -10,8 +36,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6lbni")
+imagenesLocura = Array[Texture2D]([SubResource("AtlasTexture_6lbni"), SubResource("AtlasTexture_vt1rs"), SubResource("AtlasTexture_0kh0y"), SubResource("AtlasTexture_7xwpo"), SubResource("AtlasTexture_2ia52"), SubResource("AtlasTexture_crgrh")])
 
-[node name="Contenedor" type="Control" parent="." unique_id=491281779]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=688414946]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +46,27 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="EtiquetaHUD" type="Label" parent="." unique_id=2109094160]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="ZonaSuperior" type="Control" parent="VBoxContainer" unique_id=821255698]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="Contenedor" type="Control" parent="VBoxContainer" unique_id=491281779]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ZonaInferior" type="HBoxContainer" parent="VBoxContainer" unique_id=2076133458]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="EtiquetaHUD" type="Label" parent="VBoxContainer/ZonaInferior" unique_id=2109094160]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ImagenesLocura" type="TextureRect" parent="VBoxContainer/ZonaInferior" unique_id=51895700]
+texture_filter = 1
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
