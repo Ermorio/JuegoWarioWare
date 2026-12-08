@@ -9,12 +9,13 @@ var minijuegos: Array[PackedScene] = [
 signal estado_locura_cambiado(estado: int)
 
 const LOCURA_MAX: float = 100
-const LOCURA_POR_SEGUNDO: float = 2
+const LOCURA_POR_SEGUNDO: float = 0.01
 const NUM_ESTADOS: int = 6
+const REDUCCION_LOCURA: float = 25
 
 const VIDAS_INICIALES: int = 4
 const PULSO_INICIAL: int = 60
-const PULSO_POR_VICTORIA: int = 100
+const PULSO_POR_VICTORIA: int = 10
 
 var ultimaEscena: PackedScene = null
 
@@ -33,6 +34,9 @@ var partidaActiva: bool  = true
 @onready var contenedor: Node = %Contenedor
 @onready var etiqueta_hud: Label = %EtiquetaHUD
 @onready var imagenes_locura: TextureRect = $VBoxContainer/ZonaInferior/ImagenesLocura
+@onready var boton_comer: Button = %BotonComer
+@onready var medico_de_polla: AnimatedSprite2D = %MedicoDePolla
+@onready var hueco_doctor: Control = %HuecoDoctor
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -41,7 +45,36 @@ func _ready() -> void:
 	actualizarHUD()
 	empezar_siguiente_minijuego()
 	actualizar_imagen_locura()
+	boton_comer.pressed.connect(_on_boton_pressed)
+	colocar_sprite()
+	print(medico_de_polla.sprite_frames.get_animation_names())
+	medico_de_polla.play("estado_1")
+
+func colocar_sprite() -> void:
+	medico_de_polla.animation = "estado_1"
+	medico_de_polla.position = hueco_doctor.size / 2.0
+	var textura: Texture2D = medico_de_polla.sprite_frames.get_frame_texture(medico_de_polla.animation, 0)
+	var factor: float = hueco_doctor.size.y / textura.get_height()
+	if textura == null:
+		push_warning("La animación '%s' no tiene frames" % medico_de_polla.animation)
+		return
+	medico_de_polla.scale = Vector2(1,1) * factor
+	print("hueco size: ", hueco_doctor.size, " | pos: ", medico_de_polla.position, " | scale: ", medico_de_polla.scale, " | visible: ", medico_de_polla.visible, " | anim: ", medico_de_polla.animation)
+
+func _on_boton_pressed() -> void:
+	if not partidaActiva:
+		return
+	reducir_locura(-REDUCCION_LOCURA)
 	
+func reducir_locura(cantidad: float) -> void:
+	locura = clampf(locura + cantidad, 0.0, LOCURA_MAX)
+	var nuevo: int = mini(int(locura / LOCURA_MAX * NUM_ESTADOS), NUM_ESTADOS - 1)
+	if nuevo != estadoLocura:
+		estadoLocura = nuevo
+		estado_locura_cambiado.emit(estadoLocura)
+		actualizar_imagen_locura()
+	print(locura," ",(cantidad*pulso))
+
 func obtener_velocidad() -> float:
 	return clampf(float(pulso) / PULSO_INICIAL / 4, 0.5, 5.0)
 	
@@ -76,7 +109,7 @@ func _minijuego_finalizado(success: bool) -> void:
 	
 	actualizarHUD()
 	
-	await get_tree().create_timer(pausaBase/obtener_velocidad()).timeout
+	await get_tree().create_timer((pausaBase / obtener_velocidad()) + 1).timeout
 	
 	empezar_siguiente_minijuego()
 
@@ -85,12 +118,13 @@ func game_over() -> void:
 	partidaActiva = false
 
 func cambiar_locura(cantidad: float) -> void:
-	locura = clampf(locura + cantidad, 0.0, LOCURA_MAX)
+	locura = clampf(locura + (cantidad * pulso), 0.0, LOCURA_MAX)
 	var nuevo: int = mini(int(locura / LOCURA_MAX * NUM_ESTADOS), NUM_ESTADOS - 1)
 	if nuevo != estadoLocura:
 		estadoLocura = nuevo
 		estado_locura_cambiado.emit(estadoLocura)
 		actualizar_imagen_locura()
+	# print(locura," ",(cantidad*pulso))
 
 func actualizar_imagen_locura() -> void:
 	imagenes_locura.texture = imagenesLocura[estadoLocura]

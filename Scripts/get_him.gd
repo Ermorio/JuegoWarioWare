@@ -2,12 +2,12 @@ extends Minijuego
 
 const VEL_POMPIS: float = 400 # px/s
 const TIEMPO_BASE: float = 3
-const TOLERANCIA_A_FALLO: float = 100
+const TOLERANCIA_A_FALLO: float = 90
 const MARGEN: float = 0.15
 
 const ALTO_JERINGA: float = 0.4
 const ALTO_PERSONA_INICIAL: float = 0.2
-const ALTO_PERSONA_FINAL: float = 1
+const ALTO_PERSONA_FINAL: float = 0.9
 
 var isDone: bool = false
 
