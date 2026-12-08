@@ -9,7 +9,7 @@ var minijuegos: Array[PackedScene] = [
 signal estado_locura_cambiado(estado: int)
 
 const LOCURA_MAX: float = 100
-const LOCURA_POR_SEGUNDO: float = 0.01
+const LOCURA_POR_SEGUNDO: float = 0.1
 const NUM_ESTADOS: int = 6
 const REDUCCION_LOCURA: float = 25
 
@@ -18,6 +18,17 @@ const PULSO_INICIAL: int = 60
 const PULSO_POR_VICTORIA: int = 10
 
 var ultimaEscena: PackedScene = null
+
+var partesCuerpo: Array = ["Dedo","Mano","Brazo","Pierna","Pie","Dedo","Mano","Brazo","Pierna","Pie"]
+var parteComida: String
+
+var valorCuerpo: Dictionary = {
+	"Dedo": 5,
+	"Mano": 10,
+	"Brazo": 20,
+	"Pierna": 20,
+	"Pie": 10
+}
 
 var vidas: int
 var pulso: int
@@ -61,10 +72,14 @@ func colocar_sprite() -> void:
 	medico_de_polla.scale = Vector2(1,1) * factor
 	print("hueco size: ", hueco_doctor.size, " | pos: ", medico_de_polla.position, " | scale: ", medico_de_polla.scale, " | visible: ", medico_de_polla.visible, " | anim: ", medico_de_polla.animation)
 
+func parte_cuerpo() -> void:
+	parteComida = partesCuerpo.pick_random()
+
 func _on_boton_pressed() -> void:
 	if not partidaActiva:
 		return
-	reducir_locura(-REDUCCION_LOCURA)
+	reducir_locura(-(valorCuerpo[parteComida] * 5))
+	partesCuerpo.erase(parteComida)
 	
 func reducir_locura(cantidad: float) -> void:
 	locura = clampf(locura + cantidad, 0.0, LOCURA_MAX)
@@ -73,7 +88,7 @@ func reducir_locura(cantidad: float) -> void:
 		estadoLocura = nuevo
 		estado_locura_cambiado.emit(estadoLocura)
 		actualizar_imagen_locura()
-	print(locura," ",(cantidad*pulso))
+	print(locura," ",cantidad)
 
 func obtener_velocidad() -> float:
 	return clampf(float(pulso) / PULSO_INICIAL / 4, 0.5, 5.0)
@@ -91,7 +106,9 @@ func empezar_siguiente_minijuego() -> void:
 	juegoActual.velocidad = obtener_velocidad()
 	juegoActual.terminado.connect(_minijuego_finalizado)
 	contenedor.add_child(juegoActual)
-	
+	parte_cuerpo()
+	boton_comer.text = parteComida
+
 func _minijuego_finalizado(success: bool) -> void:
 	if success:
 		pulso += PULSO_POR_VICTORIA
@@ -124,7 +141,7 @@ func cambiar_locura(cantidad: float) -> void:
 		estadoLocura = nuevo
 		estado_locura_cambiado.emit(estadoLocura)
 		actualizar_imagen_locura()
-	# print(locura," ",(cantidad*pulso))
+	#print(locura," ",(cantidad*pulso))
 
 func actualizar_imagen_locura() -> void:
 	imagenes_locura.texture = imagenesLocura[estadoLocura]
