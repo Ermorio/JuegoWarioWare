@@ -38,6 +38,7 @@ var pausaBase: float = 1
 
 var locura: float = 0
 var estadoLocura: int = 0
+var botonPulsado: bool = false
 var partidaActiva: bool  = true
 
 @export var imagenesLocura: Array[Texture2D]
@@ -76,11 +77,14 @@ func parte_cuerpo() -> void:
 	parteComida = partesCuerpo.pick_random()
 
 func _on_boton_pressed() -> void:
-	if not partidaActiva:
+	if not partidaActiva or botonPulsado:
 		return
-	reducir_locura(-(valorCuerpo[parteComida] * 5))
+	botonPulsado = true
+	reducir_locura(-(valorCuerpo[parteComida] * 4))
 	partesCuerpo.erase(parteComida)
+	boton_comer.text = "Yummy!"
 	
+
 func reducir_locura(cantidad: float) -> void:
 	locura = clampf(locura + cantidad, 0.0, LOCURA_MAX)
 	var nuevo: int = mini(int(locura / LOCURA_MAX * NUM_ESTADOS), NUM_ESTADOS - 1)
@@ -108,6 +112,7 @@ func empezar_siguiente_minijuego() -> void:
 	contenedor.add_child(juegoActual)
 	parte_cuerpo()
 	boton_comer.text = parteComida
+	botonPulsado = false
 
 func _minijuego_finalizado(success: bool) -> void:
 	if success:
