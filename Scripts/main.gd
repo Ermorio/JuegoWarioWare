@@ -5,7 +5,8 @@ var minijuegos: Array[PackedScene] = [
 	preload("res://Escenas/jeringuilla.tscn"),
 	preload("res://Escenas/Wake_him_up.tscn"),
 	preload("res://Escenas/Caution.tscn"),
-	preload("uid://dc4ivfmt1iai7")
+	preload("uid://dc4ivfmt1iai7"),
+	preload("res://Escenas/Sort.tscn")
 	]
 
 signal estado_locura_cambiado(estado: int)
@@ -17,7 +18,7 @@ const REDUCCION_LOCURA: float = 25
 
 const VIDAS_INICIALES: int = 4
 const PULSO_INICIAL: int = 60
-const PULSO_POR_VICTORIA: int = 10
+const PULSO_POR_VICTORIA: int = 100
 
 const VIDA_PACIENTE_INICIAL: int = 100
 var vidaPaciente: int
@@ -26,6 +27,8 @@ var ultimaEscena: PackedScene = null
 
 var partesCuerpo: Array = ["Dedo","Mano","Brazo","Pierna","Pie","Dedo","Mano","Brazo","Pierna","Pie"]
 var parteComida: String
+
+var tweenSacudida: Tween
 
 var valorCuerpo: Dictionary = {
 	"Dedo": 5,
@@ -57,6 +60,9 @@ var partidaActiva: bool  = true
 #El onready este es para las vidas
 @onready var corazones: Array = %Corazones.get_children()
 @onready var caja_corazones: Control = %Corazones
+@onready var texto_imagenes: Sprite2D = $TextoImagenes
+@onready var camara: Camera2D = %Camara
+@onready var minijuego: TextureRect = $Minijuego
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -70,6 +76,17 @@ func _ready() -> void:
 	colocar_sprite()
 	print(medico_de_polla.sprite_frames.get_animation_names())
 	medico_de_polla.play("estado_1")
+
+func sacudir(intensidad: float, duracion: float) -> void:
+	if tweenSacudida:
+		tweenSacudida.kill()
+	tweenSacudida = create_tween()
+	var pasos: int = 8
+	for i in pasos:
+		var fuerza: float = intensidad * (1 - float(i) / pasos)
+		var desplazamiento := Vector2(randf_range(-fuerza, fuerza), randf_range(-fuerza, fuerza))
+		tweenSacudida.tween_property(camara, "offset", desplazamiento, duracion / pasos)
+	tweenSacudida.tween_property(camara, "offset", Vector2.ZERO, 0.05)
 
 func colocar_sprite() -> void:
 	medico_de_polla.animation = "estado_1"
@@ -143,6 +160,7 @@ func _minijuego_finalizado(success: bool) -> void:
 		vidas -= 1
 		#Para perder los corazones
 		corazones[vidas].perder()
+		sacudir(10, 0.4)
 	
 	print("Resultado: ", success, " ", pulso, " ", vidas)
 	
@@ -162,6 +180,7 @@ func _minijuego_finalizado(success: bool) -> void:
 func game_over() -> void:
 	print("GAME OVER. Pulso final: ", pulso)
 	partidaActiva = false
+	get_tree().change_scene_to_file("res://Escenas/menu.tscn")
 
 func cambiar_locura(cantidad: float) -> void:
 	locura = clampf(locura + (cantidad * pulso), 0.0, LOCURA_MAX)

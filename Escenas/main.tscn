@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://qctjuheoqrmw" path="res://Source/Doctor juego pollaa/1.png" id="4_2ia52"]
 [ext_resource type="PackedScene" uid="uid://bixqenrouqfrm" path="res://Escenas/Vida.tscn" id="4_crgrh"]
 [ext_resource type="Texture2D" uid="uid://bmbau800gouhu" path="res://Source/Doctor juego pollaa/2.png" id="5_crgrh"]
+[ext_resource type="Texture2D" uid="uid://6gqink7orti3" path="res://Source/UI.png" id="7_s2ilj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6lbni"]
 atlas = ExtResource("2_0kh0y")
@@ -31,6 +32,14 @@ region = Rect2(315, 303.5, 243, 127)
 atlas = ExtResource("3_7xwpo")
 region = Rect2(0, 20.52768, 253.03021, 114.02377)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_umt7f"]
+atlas = ExtResource("7_s2ilj")
+region = Rect2(0, 0, 321, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvulu"]
+atlas = ExtResource("7_s2ilj")
+region = Rect2(320.82657, 0, 319.17343, 180)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_uvulu"]
 animations = [{
 "frames": [{
@@ -40,12 +49,15 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_crgrh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"estado_1",
 "speed": 15.0
 }]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_umt7f"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s2ilj"]
+load_path = "res://.godot/imported/Caution.png-f7184348d8ab3dabd4beaacb49b775e9.ctex"
 
 [node name="Main" type="Control" unique_id=2062258331]
 layout_mode = 3
@@ -57,6 +69,20 @@ grow_vertical = 2
 script = ExtResource("1_6lbni")
 imagenesLocura = Array[Texture2D]([SubResource("AtlasTexture_6lbni"), SubResource("AtlasTexture_vt1rs"), SubResource("AtlasTexture_0kh0y"), SubResource("AtlasTexture_7xwpo"), SubResource("AtlasTexture_2ia52"), SubResource("AtlasTexture_crgrh")])
 
+[node name="Fondo" type="TextureRect" parent="." unique_id=137826609]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1155.0
+offset_bottom = 648.0
+texture = SubResource("AtlasTexture_umt7f")
+
+[node name="Minijuego" type="TextureRect" parent="." unique_id=773515944]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1150.1721
+offset_bottom = 649.0
+texture = SubResource("AtlasTexture_uvulu")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=688414946]
 layout_mode = 1
 anchors_preset = 15
@@ -66,16 +92,23 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ZonaSuperior" type="Control" parent="VBoxContainer" unique_id=821255698]
-custom_minimum_size = Vector2(0, 110)
+custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 
-[node name="Contenedor" type="Control" parent="VBoxContainer" unique_id=491281779]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=685688867]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 116
+theme_override_constants/margin_right = 119
+
+[node name="Contenedor" type="Control" parent="VBoxContainer/MarginContainer" unique_id=491281779]
 unique_name_in_owner = true
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 
 [node name="ZonaInferior" type="HBoxContainer" parent="VBoxContainer" unique_id=2076133458]
+custom_maximum_size = Vector2(-1, 160)
 layout_mode = 2
 
 [node name="EtiquetaHUD" type="Label" parent="VBoxContainer/ZonaInferior" unique_id=2109094160]
@@ -84,8 +117,8 @@ layout_mode = 2
 
 [node name="HuecoDoctor" type="Control" parent="VBoxContainer/ZonaInferior" unique_id=1843945796]
 unique_name_in_owner = true
-clip_contents = true
 custom_minimum_size = Vector2(200, 200)
+clip_contents = true
 layout_mode = 2
 
 [node name="MedicoDePolla" type="AnimatedSprite2D" parent="VBoxContainer/ZonaInferior/HuecoDoctor" unique_id=1222119227]
@@ -131,6 +164,10 @@ anchors_preset = -1
 anchor_top = 0.6
 anchor_right = 1.0
 anchor_bottom = 0.8
+offset_left = -1.0
+offset_top = -55.80002
+offset_right = -1.0
+offset_bottom = -55.80002
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -151,3 +188,19 @@ layout_mode = 2
 [node name="Vida4" parent="CapaVidas/Corazones" unique_id=76422593 instance=ExtResource("4_crgrh")]
 custom_minimum_size = Vector2(120, 100)
 layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=337394912]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 205.0
+offset_right = 563.0
+offset_bottom = 245.0
+
+[node name="TextoImagenes" type="Sprite2D" parent="." unique_id=954077003]
+visible = false
+position = Vector2(578, 194)
+texture = SubResource("CompressedTexture2D_s2ilj")
+
+[node name="Camara" type="Camera2D" parent="." unique_id=796049528]
+unique_name_in_owner = true
+anchor_mode = 0

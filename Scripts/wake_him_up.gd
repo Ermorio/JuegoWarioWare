@@ -13,7 +13,7 @@ var terminado_ya = false
 func _ready():
 	barra_progreso.max_value = golpes_total
 	label.text = "A"
-	timer.wait_time = 4.0 / velocidad
+	timer.wait_time = 8 / velocidad
 	timer.one_shot = true
 	timer.timeout.connect(_on_timer_timeout)
 	timer.start()

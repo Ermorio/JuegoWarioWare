@@ -12,13 +12,26 @@ grow_vertical = 2
 script = ExtResource("1_r8aj4")
 
 [node name="Label" type="Label" parent="." unique_id=1237264991]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.57600003
+anchor_top = 0.45600003
+anchor_right = 0.57600003
+anchor_bottom = 0.45600003
+offset_left = -281.55206
+offset_top = 92.51199
+offset_right = -148.55206
+offset_bottom = 115.51199
+grow_horizontal = 2
+grow_vertical = 2
+text = "d"
+vertical_alignment = 1
 
 [node name="BarraTiempo" type="ProgressBar" parent="." unique_id=1284283202]
 layout_mode = 0
-offset_right = 4.0
-offset_bottom = 27.0
+offset_left = 372.0
+offset_top = 139.0
+offset_right = 928.0
+offset_bottom = 166.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1450172614]
