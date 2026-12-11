@@ -17,6 +17,9 @@ const VIDAS_INICIALES: int = 4
 const PULSO_INICIAL: int = 60
 const PULSO_POR_VICTORIA: int = 10
 
+const VIDA_PACIENTE_INICIAL: int = 100
+var vidaPaciente: int
+
 var ultimaEscena: PackedScene = null
 
 var partesCuerpo: Array = ["Dedo","Mano","Brazo","Pierna","Pie","Dedo","Mano","Brazo","Pierna","Pie"]
@@ -54,6 +57,7 @@ var partidaActiva: bool  = true
 func _ready() -> void:
 	vidas = VIDAS_INICIALES
 	pulso = PULSO_INICIAL
+	vidaPaciente = VIDA_PACIENTE_INICIAL
 	actualizarHUD()
 	empezar_siguiente_minijuego()
 	actualizar_imagen_locura()
@@ -75,15 +79,23 @@ func colocar_sprite() -> void:
 
 func parte_cuerpo() -> void:
 	parteComida = partesCuerpo.pick_random()
+	if vidaPaciente <= 0:
+		game_over()
 
 func _on_boton_pressed() -> void:
 	if not partidaActiva or botonPulsado:
 		return
 	botonPulsado = true
+	reducir_vida_paciente()
 	reducir_locura(-(valorCuerpo[parteComida] * 4))
 	partesCuerpo.erase(parteComida)
 	boton_comer.text = "Yummy!"
-	
+
+func reducir_vida_paciente() -> void:
+	vidaPaciente = vidaPaciente - valorCuerpo[parteComida]
+	actualizarHUD()
+	if vidaPaciente <= 0:
+		game_over()
 
 func reducir_locura(cantidad: float) -> void:
 	locura = clampf(locura + cantidad, 0.0, LOCURA_MAX)
@@ -98,9 +110,11 @@ func obtener_velocidad() -> float:
 	return clampf(float(pulso) / PULSO_INICIAL / 4, 0.5, 5.0)
 	
 func actualizarHUD() -> void:
-	etiqueta_hud.text = "Vidas: %d\nPulso: %d" % [vidas, pulso]
+	etiqueta_hud.text = "Vidas: %d\nPulso: %d\nVida: %d" % [vidas, pulso, vidaPaciente]
 
 func empezar_siguiente_minijuego() -> void:
+	if not partidaActiva:
+		return
 	print("Pulso: ", pulso, " | Velocidad: ", obtener_velocidad())
 	var escena: PackedScene = minijuegos.pick_random()
 	while escena == ultimaEscena and minijuegos.size() > 1:
