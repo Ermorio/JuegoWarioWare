@@ -97,7 +97,6 @@ func pinchazo_anim() -> void:
 func _end(success: bool) -> void:
 	if isDone:
 		return
-	print(isDone)
 	isDone = true
 	timer.stop()
 	terminado.emit(success)

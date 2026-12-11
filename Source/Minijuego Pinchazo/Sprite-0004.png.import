@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2hanbdvvmuk4"
-path="res://.godot/imported/DoctorChill1.png-7e2eb982c31fba8bf7eef333ff7eff5e.ctex"
+uid="uid://d0bmgcmokiwoe"
+path="res://.godot/imported/Sprite-0004.png-d95d2923e7b3228f62f95e2f0e245e75.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Source/Dlop/DoctorChill1.png"
-dest_files=["res://.godot/imported/DoctorChill1.png-7e2eb982c31fba8bf7eef333ff7eff5e.ctex"]
+source_file="res://Source/Minijuego Pinchazo/Sprite-0004.png"
+dest_files=["res://.godot/imported/Sprite-0004.png-d95d2923e7b3228f62f95e2f0e245e75.ctex"]
 
 [params]
 

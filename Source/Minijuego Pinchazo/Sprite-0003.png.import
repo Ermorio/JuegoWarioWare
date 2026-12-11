@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxu0kxveha2fu"
-path="res://.godot/imported/Pompis.png-a79504aa4428c80a4403ef37fd52f130.ctex"
+uid="uid://cqvdauwtq78vs"
+path="res://.godot/imported/Sprite-0003.png-e86b433e67230ce22843797d0a717d6a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Source/Dlop/Pompis.png"
-dest_files=["res://.godot/imported/Pompis.png-a79504aa4428c80a4403ef37fd52f130.ctex"]
+source_file="res://Source/Minijuego Pinchazo/Sprite-0003.png"
+dest_files=["res://.godot/imported/Sprite-0003.png-e86b433e67230ce22843797d0a717d6a.ctex"]
 
 [params]
 

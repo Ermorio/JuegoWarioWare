@@ -11,7 +11,7 @@ var minijuegos: Array[PackedScene] = [
 signal estado_locura_cambiado(estado: int)
 
 const LOCURA_MAX: float = 100
-const LOCURA_POR_SEGUNDO: float = 0.01
+const LOCURA_POR_SEGUNDO: float = 0.1
 const NUM_ESTADOS: int = 6
 const REDUCCION_LOCURA: float = 25
 
@@ -19,7 +19,21 @@ const VIDAS_INICIALES: int = 4
 const PULSO_INICIAL: int = 60
 const PULSO_POR_VICTORIA: int = 10
 
+const VIDA_PACIENTE_INICIAL: int = 100
+var vidaPaciente: int
+
 var ultimaEscena: PackedScene = null
+
+var partesCuerpo: Array = ["Dedo","Mano","Brazo","Pierna","Pie","Dedo","Mano","Brazo","Pierna","Pie"]
+var parteComida: String
+
+var valorCuerpo: Dictionary = {
+	"Dedo": 5,
+	"Mano": 10,
+	"Brazo": 20,
+	"Pierna": 20,
+	"Pie": 10
+}
 
 var vidas: int
 var pulso: int
@@ -29,6 +43,7 @@ var pausaBase: float = 1
 
 var locura: float = 0
 var estadoLocura: int = 0
+var botonPulsado: bool = false
 var partidaActiva: bool  = true
 
 @export var imagenesLocura: Array[Texture2D]
@@ -47,6 +62,7 @@ var partidaActiva: bool  = true
 func _ready() -> void:
 	vidas = VIDAS_INICIALES
 	pulso = PULSO_INICIAL
+	vidaPaciente = VIDA_PACIENTE_INICIAL
 	actualizarHUD()
 	empezar_siguiente_minijuego()
 	actualizar_imagen_locura()
@@ -66,11 +82,26 @@ func colocar_sprite() -> void:
 	medico_de_polla.scale = Vector2(1,1) * factor
 	print("hueco size: ", hueco_doctor.size, " | pos: ", medico_de_polla.position, " | scale: ", medico_de_polla.scale, " | visible: ", medico_de_polla.visible, " | anim: ", medico_de_polla.animation)
 
+func parte_cuerpo() -> void:
+	parteComida = partesCuerpo.pick_random()
+	if vidaPaciente <= 0:
+		game_over()
+
 func _on_boton_pressed() -> void:
-	if not partidaActiva:
+	if not partidaActiva or botonPulsado:
 		return
-	reducir_locura(-REDUCCION_LOCURA)
-	
+	botonPulsado = true
+	reducir_vida_paciente()
+	reducir_locura(-(valorCuerpo[parteComida] * 4))
+	partesCuerpo.erase(parteComida)
+	boton_comer.text = "Yummy!"
+
+func reducir_vida_paciente() -> void:
+	vidaPaciente = vidaPaciente - valorCuerpo[parteComida]
+	actualizarHUD()
+	if vidaPaciente <= 0:
+		game_over()
+
 func reducir_locura(cantidad: float) -> void:
 	locura = clampf(locura + cantidad, 0.0, LOCURA_MAX)
 	var nuevo: int = mini(int(locura / LOCURA_MAX * NUM_ESTADOS), NUM_ESTADOS - 1)
@@ -78,15 +109,17 @@ func reducir_locura(cantidad: float) -> void:
 		estadoLocura = nuevo
 		estado_locura_cambiado.emit(estadoLocura)
 		actualizar_imagen_locura()
-	print(locura," ",(cantidad*pulso))
+	print(locura," ",cantidad)
 
 func obtener_velocidad() -> float:
 	return clampf(float(pulso) / PULSO_INICIAL / 4, 0.5, 5.0)
 	
 func actualizarHUD() -> void:
-	etiqueta_hud.text = "Vidas: %d\nPulso: %d" % [vidas, pulso]
+	etiqueta_hud.text = "Vidas: %d\nPulso: %d\nVida: %d" % [vidas, pulso, vidaPaciente]
 
 func empezar_siguiente_minijuego() -> void:
+	if not partidaActiva:
+		return
 	print("Pulso: ", pulso, " | Velocidad: ", obtener_velocidad())
 	var escena: PackedScene = minijuegos.pick_random()
 	while escena == ultimaEscena and minijuegos.size() > 1:
@@ -98,7 +131,10 @@ func empezar_siguiente_minijuego() -> void:
 	#Para ocultar los corazones
 	caja_corazones.visible = false
 	contenedor.add_child(juegoActual)
-	
+	parte_cuerpo()
+	boton_comer.text = parteComida
+	botonPulsado = false
+
 func _minijuego_finalizado(success: bool) -> void:
 	caja_corazones.visible = true
 	if success:
@@ -134,7 +170,7 @@ func cambiar_locura(cantidad: float) -> void:
 		estadoLocura = nuevo
 		estado_locura_cambiado.emit(estadoLocura)
 		actualizar_imagen_locura()
-	# print(locura," ",(cantidad*pulso))
+	#print(locura," ",(cantidad*pulso))
 
 func actualizar_imagen_locura() -> void:
 	imagenes_locura.texture = imagenesLocura[estadoLocura]
