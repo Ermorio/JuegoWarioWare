@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b8n46jrhpv6ma"]
+
+[ext_resource type="Script" uid="uid://dhvbtdaihwip6" path="res://Scripts/qteMinijuego.gd" id="1_bkm7y"]
+
+[node name="MinijuegoQTE" type="Control" unique_id=30275544]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bkm7y")
+
+[node name="Label" type="Label" parent="." unique_id=1501842680]
+layout_mode = 0
+offset_left = 387.0
+offset_top = 192.0
+offset_right = 459.0
+offset_bottom = 215.0
+text = "W"
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1986399592]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 535.0
+offset_right = 1062.0
+offset_bottom = 592.0
+
+[node name="Timer" type="Timer" parent="." unique_id=294535736]
+one_shot = true

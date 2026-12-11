@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dc4ivfmt1iai7"]
+
+[ext_resource type="Script" uid="uid://bqn2kkby3dcfx" path="res://Scripts/get_him.gd" id="1_d7prt"]
+[ext_resource type="Texture2D" uid="uid://bxu0kxveha2fu" path="res://Source/Dlop/Pompis.png" id="2_nh4l3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvulu"]
+atlas = ExtResource("2_nh4l3")
+region = Rect2(81, 0, 112, 139)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umt7f"]
+atlas = ExtResource("2_nh4l3")
+region = Rect2(0, 0, 83, 139)
+
+[node name="getHim" type="Control" unique_id=1682170631]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d7prt")
+
+[node name="Pompis" type="Sprite2D" parent="." unique_id=1476842018]
+texture_filter = 1
+position = Vector2(552, 131)
+texture = SubResource("AtlasTexture_uvulu")
+
+[node name="Jeringuilla" type="Sprite2D" parent="." unique_id=830685770]
+texture_filter = 1
+position = Vector2(603.25, 427.1958)
+scale = Vector2(2.1626506, 2.1626506)
+texture = SubResource("AtlasTexture_umt7f")
+
+[node name="Timer" type="Timer" parent="." unique_id=533145579]
+
+[node name="BarraTiempo" type="ProgressBar" parent="." unique_id=434698477]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 593.0
+offset_right = 1084.0
+offset_bottom = 620.0

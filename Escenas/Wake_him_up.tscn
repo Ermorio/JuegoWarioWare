@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dbq2wvjy1p3f4"]
+
+[ext_resource type="Script" uid="uid://d34hhixetfppe" path="res://Scripts/wake_him_up.gd" id="1_jubkf"]
+
+[node name="WakeHimUp" type="Control" unique_id=613075826]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_jubkf")
+
+[node name="Timer" type="Timer" parent="." unique_id=1608582683]
+
+[node name="Label" type="Label" parent="." unique_id=582424909]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -11.5
+offset_right = 0.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BarraTiempo" type="ProgressBar" parent="." unique_id=50664275]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -143.0
+offset_right = -2.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BarraProgreso" type="ProgressBar" parent="." unique_id=1422331327]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 27.0
+grow_horizontal = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1575233021]

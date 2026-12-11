@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://bnfno6nfses2p"]
+
+[ext_resource type="Script" uid="uid://bvbfnm5f2rpgr" path="res://Scripts/main.gd" id="1_6lbni"]
+[ext_resource type="Texture2D" uid="uid://dpv0p040vah8l" path="res://Source/Doctor juego pollaa/Estados.png" id="2_0kh0y"]
+[ext_resource type="Texture2D" uid="uid://co205fdejo87c" path="res://Source/Doctor juego pollaa/INZANE.png" id="3_7xwpo"]
+[ext_resource type="Texture2D" uid="uid://qctjuheoqrmw" path="res://Source/Doctor juego pollaa/1.png" id="4_2ia52"]
+[ext_resource type="PackedScene" uid="uid://bixqenrouqfrm" path="res://Escenas/Vida.tscn" id="4_crgrh"]
+[ext_resource type="Texture2D" uid="uid://bmbau800gouhu" path="res://Source/Doctor juego pollaa/2.png" id="5_crgrh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lbni"]
+atlas = ExtResource("2_0kh0y")
+region = Rect2(128.76337, 134.27171, 325.57632, 164.53792)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vt1rs"]
+atlas = ExtResource("2_0kh0y")
+region = Rect2(343.74026, 6.5734406, 240.58841, 113.42583)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kh0y"]
+atlas = ExtResource("2_0kh0y")
+region = Rect2(0, 0, 256, 138.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xwpo"]
+atlas = ExtResource("2_0kh0y")
+region = Rect2(10, 309.5, 227, 113)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ia52"]
+atlas = ExtResource("2_0kh0y")
+region = Rect2(315, 303.5, 243, 127)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crgrh"]
+atlas = ExtResource("3_7xwpo")
+region = Rect2(0, 20.52768, 253.03021, 114.02377)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uvulu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_2ia52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_crgrh")
+}],
+"loop": true,
+"name": &"estado_1",
+"speed": 15.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_umt7f"]
+
+[node name="Main" type="Control" unique_id=2062258331]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6lbni")
+imagenesLocura = Array[Texture2D]([SubResource("AtlasTexture_6lbni"), SubResource("AtlasTexture_vt1rs"), SubResource("AtlasTexture_0kh0y"), SubResource("AtlasTexture_7xwpo"), SubResource("AtlasTexture_2ia52"), SubResource("AtlasTexture_crgrh")])
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=688414946]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ZonaSuperior" type="Control" parent="VBoxContainer" unique_id=821255698]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+
+[node name="Contenedor" type="Control" parent="VBoxContainer" unique_id=491281779]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ZonaInferior" type="HBoxContainer" parent="VBoxContainer" unique_id=2076133458]
+layout_mode = 2
+
+[node name="EtiquetaHUD" type="Label" parent="VBoxContainer/ZonaInferior" unique_id=2109094160]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HuecoDoctor" type="Control" parent="VBoxContainer/ZonaInferior" unique_id=1843945796]
+unique_name_in_owner = true
+clip_contents = true
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="MedicoDePolla" type="AnimatedSprite2D" parent="VBoxContainer/ZonaInferior/HuecoDoctor" unique_id=1222119227]
+unique_name_in_owner = true
+texture_filter = 1
+position = Vector2(146, 108)
+sprite_frames = SubResource("SpriteFrames_uvulu")
+animation = &"estado_1"
+speed_scale = 0.7
+
+[node name="ImagenesLocura" type="TextureRect" parent="VBoxContainer/ZonaInferior" unique_id=51895700]
+texture_filter = 1
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="VBoxContainer/ZonaInferior" unique_id=1477985820]
+layout_mode = 2
+
+[node name="Locura" type="AnimatedSprite2D" parent="VBoxContainer/ZonaInferior/Control" unique_id=571792160]
+sprite_frames = SubResource("SpriteFrames_umt7f")
+
+[node name="BotonComer" type="Button" parent="VBoxContainer/ZonaInferior" unique_id=1469420753]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reducir INZANE"
+
+[node name="CapaVidas" type="Control" parent="." unique_id=1912774705]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Corazones" type="HBoxContainer" parent="CapaVidas" unique_id=1304571920]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.6
+anchor_right = 1.0
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Vida" parent="CapaVidas/Corazones" unique_id=1771016440 instance=ExtResource("4_crgrh")]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+
+[node name="Vida2" parent="CapaVidas/Corazones" unique_id=356210203 instance=ExtResource("4_crgrh")]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+
+[node name="Vida3" parent="CapaVidas/Corazones" unique_id=293883417 instance=ExtResource("4_crgrh")]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2
+
+[node name="Vida4" parent="CapaVidas/Corazones" unique_id=76422593 instance=ExtResource("4_crgrh")]
+custom_minimum_size = Vector2(120, 100)
+layout_mode = 2

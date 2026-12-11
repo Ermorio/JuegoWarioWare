@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bixqenrouqfrm"]
+
+[ext_resource type="Script" uid="uid://76077a008rm5" path="res://Scripts/vida.gd" id="1_kheuq"]
+[ext_resource type="Texture2D" uid="uid://cauoovaoolyl2" path="res://Source/Doctor juego pollaa/Vida.png" id="2_u6vlm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tu2n"]
+atlas = ExtResource("2_u6vlm")
+region = Rect2(140, 4, 70, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73fon"]
+atlas = ExtResource("2_u6vlm")
+region = Rect2(210, 4, 70, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6arsn"]
+atlas = ExtResource("2_u6vlm")
+region = Rect2(70, 4, 70, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vs62t"]
+atlas = ExtResource("2_u6vlm")
+region = Rect2(0, 4, 70, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qm7t7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tu2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73fon")
+}],
+"loop": true,
+"name": &"Bucle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6arsn")
+}],
+"loop": false,
+"name": &"Daño",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vs62t")
+}],
+"loop": false,
+"name": &"Sano",
+"speed": 5.0
+}]
+
+[node name="Vida" type="Control" unique_id=1771016440]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kheuq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=552409430]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_qm7t7")
+animation = &"Bucle"
