@@ -12,7 +12,7 @@ var minijuegos: Array[PackedScene] = [
 signal estado_locura_cambiado(estado: int)
 
 const LOCURA_MAX: float = 100
-const LOCURA_POR_SEGUNDO: float = 0.1
+const LOCURA_POR_SEGUNDO: float = 0.0
 const NUM_ESTADOS: int = 6
 const REDUCCION_LOCURA: float = 25
 

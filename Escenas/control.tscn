@@ -1,6 +1,94 @@
 [gd_scene format=3 uid="uid://b8n46jrhpv6ma"]
 
 [ext_resource type="Script" uid="uid://dhvbtdaihwip6" path="res://Scripts/qteMinijuego.gd" id="1_bkm7y"]
+[ext_resource type="Texture2D" uid="uid://4mygbsj022xg" path="res://Source/Minjuego Masaje/Masaje.png" id="2_kllkb"]
+[ext_resource type="Texture2D" uid="uid://dq0c86mkhd3ho" path="res://Source/Minjuego Masaje/Direccioes.png" id="3_ruidu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ruidu"]
+atlas = ExtResource("2_kllkb")
+region = Rect2(0, 0, 200, 157)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jffye"]
+atlas = ExtResource("2_kllkb")
+region = Rect2(200, 0, 200, 157)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_050l1"]
+atlas = ExtResource("2_kllkb")
+region = Rect2(400, 0, 200, 157)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_piirt"]
+atlas = ExtResource("2_kllkb")
+region = Rect2(600, 0, 200, 157)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ef3n6"]
+atlas = ExtResource("2_kllkb")
+region = Rect2(800, 0, 200, 157)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwn7a"]
+atlas = ExtResource("2_kllkb")
+region = Rect2(1000, 0, 200, 157)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_umt7f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ruidu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jffye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_050l1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_piirt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ef3n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwn7a")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbm5q"]
+atlas = ExtResource("3_ruidu")
+region = Rect2(183, 0, 61, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmfcw"]
+atlas = ExtResource("3_ruidu")
+region = Rect2(0, 0, 61, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwdjl"]
+atlas = ExtResource("3_ruidu")
+region = Rect2(122, 0, 61, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1fi5v"]
+atlas = ExtResource("3_ruidu")
+region = Rect2(61, 0, 61, 52)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uvulu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbm5q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmfcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwdjl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1fi5v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="MinijuegoQTE" type="Control" unique_id=30275544]
 layout_mode = 3
@@ -13,10 +101,10 @@ script = ExtResource("1_bkm7y")
 
 [node name="Label" type="Label" parent="." unique_id=1501842680]
 layout_mode = 0
-offset_left = 387.0
-offset_top = 192.0
-offset_right = 459.0
-offset_bottom = 215.0
+offset_left = 81.0
+offset_top = 94.0
+offset_right = 153.0
+offset_bottom = 117.0
 text = "W"
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1986399592]
@@ -28,3 +116,13 @@ offset_bottom = 592.0
 
 [node name="Timer" type="Timer" parent="." unique_id=294535736]
 one_shot = true
+
+[node name="Animacion" type="AnimatedSprite2D" parent="." unique_id=1780319135]
+position = Vector2(502, 202)
+sprite_frames = SubResource("SpriteFrames_umt7f")
+
+[node name="Boton" type="AnimatedSprite2D" parent="." unique_id=725557608]
+position = Vector2(912, 182)
+sprite_frames = SubResource("SpriteFrames_uvulu")
+frame = 2
+frame_progress = 0.29792508

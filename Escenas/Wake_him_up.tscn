@@ -1,6 +1,50 @@
 [gd_scene format=3 uid="uid://dbq2wvjy1p3f4"]
 
 [ext_resource type="Script" uid="uid://d34hhixetfppe" path="res://Scripts/wake_him_up.gd" id="1_jubkf"]
+[ext_resource type="Texture2D" uid="uid://b6mva8h5ugm0p" path="res://Source/Minijuego Guantazo/Doctor/Sprite-Guantazo.png" id="2_ss7ck"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0s75"]
+atlas = ExtResource("2_ss7ck")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wf4hl"]
+atlas = ExtResource("2_ss7ck")
+region = Rect2(400, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drja4"]
+atlas = ExtResource("2_ss7ck")
+region = Rect2(600, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_167je"]
+atlas = ExtResource("2_ss7ck")
+region = Rect2(800, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ss7ck"]
+atlas = ExtResource("2_ss7ck")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_62c52"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0s75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wf4hl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_drja4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_167je")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ss7ck")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="WakeHimUp" type="Control" unique_id=613075826]
 layout_mode = 3
@@ -50,3 +94,4 @@ offset_bottom = 27.0
 grow_horizontal = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1575233021]
+sprite_frames = SubResource("SpriteFrames_62c52")

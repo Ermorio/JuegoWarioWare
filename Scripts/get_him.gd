@@ -12,9 +12,9 @@ const ALTO_PERSONA_FINAL: float = 0.9
 var isDone: bool = false
 
 @onready var jeringuilla: Sprite2D = $Jeringuilla
-@onready var pompis: Sprite2D = $Pompis
 @onready var timer: Timer = $Timer
 @onready var barra_tiempo: ProgressBar = $BarraTiempo
+@onready var pompis: AnimatedSprite2D = $Pompis
 
 
 
@@ -40,7 +40,7 @@ func colocar_sprites() -> void:
 	pompis.scale = escala_para(pompis, ALTO_PERSONA_INICIAL)
 	
 	jeringuilla.position.x = size.x * 0.5
-	jeringuilla.position.y = size.y * 0.65
+	jeringuilla.position.y = size.y * 0.55
 	jeringuilla.scale = escala_para(jeringuilla, ALTO_JERINGA)
 
 func _process(delta) -> void:
@@ -64,9 +64,15 @@ func _on_timer_timeout() -> void:
 	print("distancia: ", distancia, " | tolerancia: ", TOLERANCIA_A_FALLO, " | size.x: ", size.x)
 	_end(distancia <= TOLERANCIA_A_FALLO)
 
-func escala_para(sprite: Sprite2D, fraccion_alto: float) -> Vector2:
-	var alto_textura: float = sprite.texture.get_height()
-	return Vector2(1,1) * (fraccion_alto * size.y / alto_textura)
+func escala_para(sprite: Node2D, fraccion_alto: float) -> Vector2:
+	var tex: Texture2D
+	if sprite is AnimatedSprite2D:
+		tex = sprite.sprite_frames.get_frame_texture(sprite.animation, 0)
+	else:
+		tex = sprite.texture
+	if tex == null:
+		return Vector2(1,1)
+	return Vector2(1,1) * (fraccion_alto * size.y / tex.get_height())
 
 func _end(success: bool) -> void:
 	if isDone:

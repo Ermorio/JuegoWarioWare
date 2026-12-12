@@ -1,6 +1,66 @@
 [gd_scene format=3 uid="uid://vfr3pbdru3ql"]
 
 [ext_resource type="Script" uid="uid://c738f7t6cqjw3" path="res://Scripts/caution.gd" id="1_bee0f"]
+[ext_resource type="Texture2D" uid="uid://dao221o1aju74" path="res://Source/CAUTION/paciente_dormido.png" id="2_jrny2"]
+[ext_resource type="Texture2D" uid="uid://bpj6e3kor1n8o" path="res://Source/CAUTION/sneaky_doctor.png" id="3_q6od1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obtne"]
+atlas = ExtResource("3_q6od1")
+region = Rect2(0, 0, 54, 115)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w24p5"]
+atlas = ExtResource("3_q6od1")
+region = Rect2(54, 0, 54, 115)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwwud"]
+atlas = ExtResource("3_q6od1")
+region = Rect2(0, 0, 54, 115)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgbyb"]
+atlas = ExtResource("3_q6od1")
+region = Rect2(54, 0, 54, 115)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jrny2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obtne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w24p5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwwud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgbyb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6od1"]
+atlas = ExtResource("2_jrny2")
+region = Rect2(0, 0, 126, 158)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25icu"]
+atlas = ExtResource("2_jrny2")
+region = Rect2(126, 0, 126, 158)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_umt7f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6od1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25icu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Caution" type="Control" unique_id=530352019]
 layout_mode = 3
@@ -37,3 +97,11 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Timer" type="Timer" parent="." unique_id=256223844]
+
+[node name="Doctor" type="AnimatedSprite2D" parent="." unique_id=1008546622]
+sprite_frames = SubResource("SpriteFrames_jrny2")
+
+[node name="Paciente" type="AnimatedSprite2D" parent="." unique_id=1534582669]
+position = Vector2(95.00006, 229.00003)
+scale = Vector2(2.436508, 2.436508)
+sprite_frames = SubResource("SpriteFrames_umt7f")

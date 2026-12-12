@@ -1,15 +1,36 @@
 [gd_scene format=3 uid="uid://dc4ivfmt1iai7"]
 
 [ext_resource type="Script" uid="uid://bqn2kkby3dcfx" path="res://Scripts/get_him.gd" id="1_d7prt"]
-[ext_resource type="Texture2D" uid="uid://bxu0kxveha2fu" path="res://Source/Pompis.png" id="2_nh4l3"]
+[ext_resource type="Texture2D" uid="uid://bb6poxe6pv2am" path="res://Source/Minijuego Pinchazo/Sprite-0001.png" id="2_nh4l3"]
+[ext_resource type="Texture2D" uid="uid://bqnkhsrkf0rsc" path="res://Source/Minijuego Pinchazo/Sprite-0006.png" id="3_62c52"]
+[ext_resource type="Texture2D" uid="uid://bq1notlet72x3" path="res://Source/Minijuego Pinchazo/Sprite-Jeringa.png" id="3_nh4l3"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uvulu"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dm3w"]
 atlas = ExtResource("2_nh4l3")
-region = Rect2(81, 0, 112, 139)
+region = Rect2(0, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_umt7f"]
-atlas = ExtResource("2_nh4l3")
-region = Rect2(0, 0, 83, 139)
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ey61"]
+atlas = ExtResource("3_62c52")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_umt7f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dm3w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ey61")
+}],
+"loop": 1,
+"name": &"pinchado",
+"speed": 5.0
+}]
 
 [node name="getHim" type="Control" unique_id=1682170631]
 layout_mode = 3
@@ -20,16 +41,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_d7prt")
 
-[node name="Pompis" type="Sprite2D" parent="." unique_id=1476842018]
+[node name="Pompis" type="AnimatedSprite2D" parent="." unique_id=373732998]
 texture_filter = 1
 position = Vector2(552, 131)
-texture = SubResource("AtlasTexture_uvulu")
+sprite_frames = SubResource("SpriteFrames_umt7f")
 
 [node name="Jeringuilla" type="Sprite2D" parent="." unique_id=830685770]
 texture_filter = 1
 position = Vector2(603.25, 427.1958)
 scale = Vector2(2.1626506, 2.1626506)
-texture = SubResource("AtlasTexture_umt7f")
+texture = ExtResource("3_nh4l3")
 
 [node name="Timer" type="Timer" parent="." unique_id=533145579]
 
