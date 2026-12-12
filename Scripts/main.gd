@@ -38,6 +38,14 @@ var valorCuerpo: Dictionary = {
 	"Pie": 10
 }
 
+const INICIO_EFECTO: Dictionary = {
+	"borroso": 3,
+	"filtro": 4,
+	"distorsion": 5,
+}
+
+var intensidades: Dictionary = {"borroso": 0.0, "filtro": 0.0, "distorsion": 0.0}
+
 var vidas: int
 var pulso: int
 
@@ -63,6 +71,7 @@ var partidaActiva: bool  = true
 @onready var texto_imagenes: Sprite2D = $TextoImagenes
 @onready var camara: Camera2D = %Camara
 @onready var minijuego: TextureRect = $Minijuego
+@onready var pantalla: ColorRect = %Pantalla
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -194,7 +203,20 @@ func cambiar_locura(cantidad: float) -> void:
 func actualizar_imagen_locura() -> void:
 	imagenes_locura.texture = imagenesLocura[estadoLocura]
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("PantallaCompleta"):
+		var modo := DisplayServer.window_get_mode()
+		if modo == DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		else:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
 func _process(delta: float) -> void:
 	if not partidaActiva:
 		return
+	for efecto in INICIO_EFECTO:
+		var inicio: int = INICIO_EFECTO[efecto]
+		var objetivo: float = clampf(float(estadoLocura - inicio + 1) / (NUM_ESTADOS - inicio), 0, 0.5 )
+		intensidades[efecto] = lerpf(intensidades[efecto], objetivo, 2 * delta)
+		pantalla.material.set_shader_parameter(efecto, intensidades[efecto])
 	cambiar_locura(LOCURA_POR_SEGUNDO * delta)

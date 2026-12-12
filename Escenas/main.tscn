@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bixqenrouqfrm" path="res://Escenas/Vida.tscn" id="4_crgrh"]
 [ext_resource type="Texture2D" uid="uid://bmbau800gouhu" path="res://Source/Doctor juego pollaa/2.png" id="5_crgrh"]
 [ext_resource type="Texture2D" uid="uid://6gqink7orti3" path="res://Source/UI.png" id="7_s2ilj"]
+[ext_resource type="Shader" uid="uid://dkn1l083b50f4" path="res://Shaders/Shader.gdshader" id="8_ktoa8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6lbni"]
 atlas = ExtResource("2_0kh0y")
@@ -58,6 +59,13 @@ animations = [{
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s2ilj"]
 load_path = "res://.godot/imported/Caution.png-f7184348d8ab3dabd4beaacb49b775e9.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_umt7f"]
+shader = ExtResource("8_ktoa8")
+shader_parameter/distorsion = 0.0
+shader_parameter/borroso = 0.0
+shader_parameter/filtro = 0.0
+shader_parameter/velocidadColor = 0.3
 
 [node name="Main" type="Control" unique_id=2062258331]
 layout_mode = 3
@@ -204,3 +212,16 @@ texture = SubResource("CompressedTexture2D_s2ilj")
 [node name="Camara" type="Camera2D" parent="." unique_id=796049528]
 unique_name_in_owner = true
 anchor_mode = 0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=647739361]
+layer = 10
+
+[node name="Pantalla" type="ColorRect" parent="CanvasLayer" unique_id=459359153]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_umt7f")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

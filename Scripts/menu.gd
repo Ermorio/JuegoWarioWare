@@ -11,7 +11,15 @@ func _ready() -> void:
 	var tween: Tween = create_tween().set_loops()
 	tween.tween_property(logo, "position:y", yLogo-5.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(logo, "position:y", yLogo+5.0, 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("PantallaCompleta"):
+		var modo := DisplayServer.window_get_mode()
+		if modo == DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		else:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
 func _iniciar_partida() -> void:
 	get_tree().change_scene_to_file("res://Escenas/main.tscn")
 	

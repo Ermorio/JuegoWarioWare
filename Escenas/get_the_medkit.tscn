@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bryotop0x2tt1"]
+
+[ext_resource type="Texture2D" uid="uid://b2xurnt100j56" path="res://Source/Plataformas V2/Doctor.png" id="1_mr2a1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30xo0"]
+atlas = ExtResource("1_mr2a1")
+region = Rect2(0, 0, 18, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_umt7f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30xo0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="GetTheMedkit" type="Control" unique_id=1349877036]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=164729908]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Contenedor" type="SubViewportContainer" parent="AspectRatioContainer" unique_id=732275782]
+texture_filter = 1
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="AspectRatioContainer/Contenedor" unique_id=150185611]
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="Nivel" type="Node2D" parent="AspectRatioContainer/Contenedor/SubViewport" unique_id=1986182155]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="AspectRatioContainer/Contenedor/SubViewport/Nivel" unique_id=563564955]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AspectRatioContainer/Contenedor/SubViewport/Nivel/CharacterBody2D" unique_id=37470223]
+sprite_frames = SubResource("SpriteFrames_umt7f")
+animation = &"new_animation"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="AspectRatioContainer/Contenedor/SubViewport/Nivel" unique_id=746116096]
+
+[node name="Area2D" type="Area2D" parent="AspectRatioContainer/Contenedor/SubViewport/Nivel" unique_id=1487027921]
+
+[node name="Camera2D" type="Camera2D" parent="AspectRatioContainer/Contenedor/SubViewport/Nivel" unique_id=1018243878]
